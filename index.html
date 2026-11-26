@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javier Moreno Vázquez · Portfolio</title>
+  <meta name="description" content="Portfolio de Javier Moreno Vázquez, estudiante de Desarrollo de Aplicaciones Web (DAW). Proyectos web, Docker, IA y creación de contenido.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-2: #111827;
+      --card: #151c2b;
+      --line: #243047;
+      --text: #e6eaf2;
+      --muted: #94a0b8;
+      --accent: #3ee6b4;
+      --accent-2: #5b8cff;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Navegación */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.2rem; }
+    .logo span { color: var(--accent); }
+    .menu { display: flex; gap: 28px; list-style: none; }
+    .menu a { color: var(--muted); font-weight: 500; transition: color .2s; }
+    .menu a:hover { color: var(--accent); }
+    .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+    /* Portada */
+    .hero { padding: 110px 0 90px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% -10% auto auto;
+      width: 620px; height: 620px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(62,230,180,.18), transparent 65%);
+      pointer-events: none;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); font-size: .9rem; margin-bottom: 24px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-bottom: 18px; }
+    .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin-bottom: 34px; }
+    .typed { color: var(--text); font-weight: 600; border-right: 2px solid var(--accent); padding-right: 4px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      padding: 13px 24px; border-radius: 12px; font-weight: 600;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-main { background: var(--accent); color: #062b20; }
+    .btn-ghost { border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 60px; }
+    .stat strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 2rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: .95rem; }
+
+    /* Secciones */
+    section { padding: 90px 0; }
+    .alt { background: var(--bg-2); }
+    .title { margin-bottom: 44px; }
+    .title small { color: var(--accent); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+    .title h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 6px; }
+
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 50px; align-items: start; }
+    .about p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .about p strong { color: var(--text); }
+    .info { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .info li { list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .info li:last-child { border-bottom: 0; }
+    .info li span:first-child { color: var(--muted); }
+    .info li span:last-child { text-align: right; font-weight: 500; }
+
+    /* Proyectos */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .filter {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line);
+      background: transparent; color: var(--muted); font: inherit; font-weight: 500; cursor: pointer; transition: all .2s;
+    }
+    .filter:hover, .filter.active { color: #062b20; background: var(--accent); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; gap: 14px;
+      transition: transform .25s, border-color .25s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .card.hide { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .icon { font-size: 2rem; }
+    .state { font-size: .78rem; padding: 4px 10px; border-radius: 999px; background: rgba(91,140,255,.15); color: var(--accent-2); font-weight: 600; }
+    .state.live { background: rgba(62,230,180,.15); color: var(--accent); }
+    .card h3 { font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: .97rem; flex: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: .8rem; padding: 4px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+    .card-link { color: var(--accent); font-weight: 600; }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Aptitudes */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .skill-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .skill-box h3 { font-size: 1.1rem; margin-bottom: 16px; }
+    .bar { margin-bottom: 14px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+    .bar-bg { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.2s ease; }
+
+    /* Formación */
+    .timeline { border-left: 2px solid var(--line); padding-left: 30px; display: grid; gap: 36px; }
+    .step { position: relative; }
+    .step::before {
+      content: ""; position: absolute; left: -38px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent);
+    }
+    .step small { color: var(--accent); font-weight: 600; }
+    .step h3 { font-size: 1.2rem; margin: 4px 0 6px; }
+    .step p { color: var(--muted); }
+
+    /* Contacto */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 32px; font-size: 1.05rem; }
+    .contact .buttons { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+
+    /* Animación al hacer scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Móvil */
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      .menu {
+        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--bg-2); border-bottom: 1px solid var(--line); display: none;
+      }
+      .menu.open { display: flex; }
+      .menu a { display: block; padding: 16px 4%; }
+      .about { grid-template-columns: 1fr; }
+      .hero { padding: 70px 0 60px; }
+      section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#inicio" class="logo">Javier<span>.dev</span></a>
+      <button class="menu-btn" aria-label="Abrir menú" id="menuBtn">☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#aptitudes">Aptitudes</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="tag"><span class="dot"></span> Disponible para prácticas y empleo junior</div>
+      <h1>Hola, soy <span class="grad">Javier Moreno</span></h1>
+      <p>Estudiante de Desarrollo de Aplicaciones Web y <span class="typed" id="typed">desarrollador web junior</span><br>
+        Creo webs, automatizo directos y trabajo a diario con inteligencia artificial.</p>
+      <div class="buttons">
+        <a href="#proyectos" class="btn btn-main">Ver proyectos</a>
+        <a href="https://www.linkedin.com/in/javier-moreno-v%C3%A1zquez-20039b452/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+        <a href="https://github.com/javiermorenovazquez270-droid" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong data-count="85000">0</strong><span>visualizaciones en un directo</span></div>
+        <div class="stat"><strong data-count="14491">0</strong><span>espectadores a la vez</span></div>
+        <div class="stat"><strong data-count="6">0</strong><span>proyectos en este portfolio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="alt" id="sobre-mi">
+    <div class="container about reveal">
+      <div>
+        <div class="title"><small>Sobre mí</small><h2>Me gusta entender cómo funcionan las cosas por dentro</h2></div>
+        <p>Estudio <strong>1.º de DAW en el IES Amparo Sanz</strong> (Albacete). Practico maquetación web con <strong>HTML5 y CSS3</strong>, contenedores con <strong>Docker</strong> y sistemas <strong>Windows y Linux</strong>.</p>
+        <p>Desde 2019 llevo mi canal <strong>ItsHares</strong> en YouTube y Twitch. Ahí he aprendido a terminar lo que empiezo, a medir resultados y a usar la <strong>inteligencia artificial</strong> para programar, automatizar y crear contenido.</p>
+        <p>Busco <strong>prácticas (FCT) o un primer empleo</strong> como desarrollador web junior o en puestos relacionados con la IA, en Albacete o en remoto.</p>
+      </div>
+      <ul class="info">
+        <li><span>Nombre</span><span>Javier Moreno Vázquez</span></li>
+        <li><span>Estudios</span><span>Técnico Superior en DAW</span></li>
+        <li><span>Centro</span><span>IES Amparo Sanz</span></li>
+        <li><span>Ubicación</span><span>Albacete · Hellín</span></li>
+        <li><span>Modalidad</span><span>Presencial, híbrido o remoto</span></li>
+        <li><span>Idioma</span><span>Español nativo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="title reveal"><small>Proyectos</small><h2>Lo que he construido</h2></div>
+
+      <div class="filters reveal">
+        <button class="filter active" data-filter="todos">Todos</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="sistemas">Sistemas</button>
+        <button class="filter" data-filter="ia">IA y contenido</button>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal" data-cat="web">
+          <div class="card-top"><span class="icon">🎮</span><span class="state live">Online</span></div>
+          <h3>Web de un equipo de esports</h3>
+          <p>Web completa para un equipo de Valorant creada a partir de la plantilla «Agency»: estructura HTML5, estilos CSS3 propios y diseño adaptable a móvil. Publicada en un hosting real.</p>
+          <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Responsive</span><span class="chip">alwaysdata</span></div>
+          <a href="https://javiermorenovazquezz.alwaysdata.net/02/" target="_blank" rel="noopener" class="card-link">Ver la web →</a>
+        </article>
+
+        <article class="card reveal" data-cat="web ia">
+          <div class="card-top"><span class="icon">🔔</span><span class="state">En desarrollo</span></div>
+          <h3>Sistema de emisión Campanadas 2027</h3>
+          <p>Aplicación web que genera y controla un directo de más de 17 horas en YouTube y Twitch: fases por horas con máquina de estados, Año Nuevo por países y recuperación automática ante fallos. OBS solo captura y emite.</p>
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">OBS Studio</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="ia">
+          <div class="card-top"><span class="icon">📺</span><span class="state live">Completado</span></div>
+          <h3>Directo automatizado Campanadas 2026</h3>
+          <p>Retransmisión de Nochevieja montada y automatizada con OBS, con SEO de título, descripción y miniatura. Resultado: 85.000 visualizaciones y un pico de 14.491 espectadores a la vez.</p>
+          <div class="chips"><span class="chip">OBS Studio</span><span class="chip">YouTube</span><span class="chip">SEO</span><span class="chip">Automatización</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="ia">
+          <div class="card-top"><span class="icon">🤖</span><span class="state">En curso</span></div>
+          <h3>YouTube Shorts con IA</h3>
+          <p>Flujo de trabajo propio para producir vídeos cortos con inteligencia artificial: guion y ganchos con IA, vídeo con Pippit AI, voces naturales con IA y SEO optimizado para el buscador.</p>
+          <div class="chips"><span class="chip">IA generativa</span><span class="chip">Prompts</span><span class="chip">Edición de vídeo</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="sistemas">
+          <div class="card-top"><span class="icon">🐳</span><span class="state live">Completado</span></div>
+          <h3>Docker en Windows 11 y Linux</h3>
+          <p>Instalación de Docker en Windows 11 y en Ubuntu (VirtualBox). Imágenes, contenedores y puertos, y despliegue de un servidor web nginx en contenedores.</p>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">nginx</span><span class="chip">VirtualBox</span></div>
+        </article>
+
+        <article class="card reveal" data-cat="sistemas">
+          <div class="card-top"><span class="icon">🖥️</span><span class="state live">Completado</span></div>
+          <h3>Radiografía de mi ordenador</h3>
+          <p>Análisis completo del hardware de un portátil gaming (Ryzen 7 y RTX 5060): componentes, especificaciones, herramientas de diagnóstico y métodos de interconexión.</p>
+          <div class="chips"><span class="chip">Hardware</span><span class="chip">Diagnóstico</span><span class="chip">Windows</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APTITUDES -->
+  <section class="alt" id="aptitudes">
+    <div class="container">
+      <div class="title reveal"><small>Aptitudes</small><h2>Con qué trabajo</h2></div>
+      <div class="skills">
+        <div class="skill-box reveal">
+          <h3>💻 Desarrollo web</h3>
+          <div class="bar"><div class="bar-label"><span>HTML5</span></div><div class="bar-bg"><div class="bar-fill" data-w="80"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>CSS3</span></div><div class="bar-bg"><div class="bar-fill" data-w="70"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>JavaScript</span></div><div class="bar-bg"><div class="bar-fill" data-w="40"></div></div></div>
+        </div>
+        <div class="skill-box reveal">
+          <h3>⚙️ Sistemas</h3>
+          <div class="bar"><div class="bar-label"><span>Docker</span></div><div class="bar-bg"><div class="bar-fill" data-w="55"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>Linux</span></div><div class="bar-bg"><div class="bar-fill" data-w="55"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>Hardware y redes</span></div><div class="bar-bg"><div class="bar-fill" data-w="65"></div></div></div>
+        </div>
+        <div class="skill-box reveal">
+          <h3>🤖 IA y contenido</h3>
+          <div class="bar"><div class="bar-label"><span>Herramientas de IA</span></div><div class="bar-bg"><div class="bar-fill" data-w="85"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>OBS Studio</span></div><div class="bar-bg"><div class="bar-fill" data-w="85"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>Edición de vídeo</span></div><div class="bar-bg"><div class="bar-fill" data-w="75"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="formacion">
+    <div class="container">
+      <div class="title reveal"><small>Formación</small><h2>Dónde estoy aprendiendo</h2></div>
+      <div class="timeline">
+        <div class="step reveal">
+          <small>2026 – 2028</small>
+          <h3>Técnico Superior en Desarrollo de Aplicaciones Web (DAW)</h3>
+          <p>IES Amparo Sanz · Albacete. Lenguaje de Marcas, Sistemas Informáticos, Programación, Bases de Datos y Entornos de Desarrollo.</p>
+        </div>
+        <div class="step reveal">
+          <small>2019 – actualidad</small>
+          <h3>Creador de contenido · ItsHares</h3>
+          <p>Canal propio en YouTube y Twitch sobre videojuegos y tecnología: guion, edición, miniaturas, SEO, directos con OBS y producción con IA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="alt contact" id="contacto">
+    <div class="container reveal">
+      <div class="title"><small>Contacto</small><h2>¿Hablamos?</h2></div>
+      <p>Si buscas a alguien con ganas de aprender para unas prácticas o un puesto junior, escríbeme por LinkedIn y te respondo enseguida.</p>
+      <div class="buttons">
+        <a href="https://www.linkedin.com/in/javier-moreno-v%C3%A1zquez-20039b452/" target="_blank" rel="noopener" class="btn btn-main">Escríbeme en LinkedIn</a>
+        <a href="https://github.com/javiermorenovazquez270-droid" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        <a href="https://www.youtube.com/@itshares7467" target="_blank" rel="noopener" class="btn btn-ghost">YouTube</a>
+        <a href="https://www.twitch.tv/itshares" target="_blank" rel="noopener" class="btn btn-ghost">Twitch</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Javier Moreno Vázquez · Hecho a mano con HTML, CSS y JavaScript</div>
+  </footer>
+
+  <script>
+    // Año del pie
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const menu = document.getElementById("menu");
+    document.getElementById("menuBtn").addEventListener("click", () => menu.classList.toggle("open"));
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+    // Texto que se escribe solo
+    const words = ["desarrollador web junior", "creador de contenido", "apasionado de la IA"];
+    const typed = document.getElementById("typed");
+    let w = 0, c = words[0].length, deleting = true;
+    function type() {
+      const word = words[w];
+      typed.textContent = word.slice(0, c);
+      if (deleting) {
+        c--;
+        if (c < 0) { deleting = false; w = (w + 1) % words.length; c = 0; }
+      } else {
+        c++;
+        if (c > words[w].length) { deleting = true; setTimeout(type, 1800); return; }
+      }
+      setTimeout(type, deleting ? 45 : 85);
+    }
+    setTimeout(type, 2200);
+
+    // Filtro de proyectos
+    document.querySelectorAll(".filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach(card => {
+          const show = f === "todos" || card.dataset.cat.split(" ").includes(f);
+          card.classList.toggle("hide", !show);
+        });
+      });
+    });
+
+    // Contadores animados
+    function countUp(el) {
+      const target = +el.dataset.count, start = performance.now(), dur = 1600;
+      function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3))).toLocaleString("es-ES");
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Aparición al hacer scroll + barras + contadores
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("visible");
+        e.target.querySelectorAll(".bar-fill").forEach(b => b.style.width = b.dataset.w + "%");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    const statsObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.querySelectorAll("[data-count]").forEach(countUp); statsObs.disconnect(); }
+      });
+    });
+    statsObs.observe(document.querySelector(".stats"));
+  </script>
+</body>
+</html>
