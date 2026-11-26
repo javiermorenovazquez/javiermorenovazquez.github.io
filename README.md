@@ -14,5 +14,5 @@ Portfolio personal hecho a mano con **HTML, CSS y JavaScript**, sin plantillas n
 Estudiante de 1.º de Desarrollo de Aplicaciones Web (DAW) en el IES Amparo Sanz (Albacete).
 Busco prácticas o un primer empleo como desarrollador web junior o en puestos relacionados con la IA.
 
-- LinkedIn: https://www.linkedin.com/in/javier-moreno-v%C3%A1zquez-20039b452/
+- LinkedIn: https://www.linkedin.com/in/javiermorenovazquez/
 - YouTube: https://www.youtube.com/@itshares7467
