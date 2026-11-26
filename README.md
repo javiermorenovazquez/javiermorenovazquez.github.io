@@ -2,7 +2,7 @@
 
 Portfolio personal hecho a mano con **HTML, CSS y JavaScript**, sin plantillas ni librerías.
 
-🔗 **Web:** https://javiermorenovazquez270-droid.github.io
+🔗 **Web:** https://javiermorenovazquez.github.io
 
 ## Qué incluye
 - Portada con texto animado y contadores.
